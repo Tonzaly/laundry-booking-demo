@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลงาน · ระบบสั่งซักอบรีดออนไลน์</title>
+<meta name="description" content="ตัวอย่างผลงาน: เว็บแอปสั่งซักอบรีดรับ–ส่งถึงบ้าน ชำระด้วยการโอน + ตรวจสลิป พร้อมระบบหลังบ้าน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2430;--muted:#4a5664;--brand:#0f3d5c;--line:#d5dde5;--soft:#f1f6fa;--bg:#fff;--link:#0b5fa5;--note:#fff8e6;--noteb:#e0a800}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#a9b6c3;--brand:#8cc8ef;--line:#2c3a47;--soft:#16222d;--bg:#0d1620;--link:#7cc0f5;--note:#2b2410;--noteb:#c99a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai","Sukhumvit Set","Thonburi",sans-serif;line-height:1.65;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.25;margin:0 0 10px;color:var(--brand)}
+h2{font-size:22px;color:var(--brand);margin:44px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:760px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:20px 0}
+.meta div{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.meta b{display:block;color:var(--brand);font-size:13px;font-weight:600}
+ul{margin:6px 0 0;padding-left:20px} li{margin:4px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:760px){.videos{grid-template-columns:1fr}}
+figure{margin:0}
+video{width:100%;display:block;border-radius:12px;background:#000;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+figcaption b{color:var(--brand)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:760px){.shots{grid-template-columns:repeat(2,1fr)}}
+.shots img,.wide img{width:100%;display:block;border:1px solid var(--line);border-radius:12px;height:auto}
+.note{background:var(--note);border-left:4px solid var(--noteb);padding:12px 14px;margin-top:32px;border-radius:4px}
+.contact{margin-top:20px;font-size:18px}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<main>
+<h1>ระบบสั่งซักอบรีดออนไลน์<br>รับ–ส่งถึงบ้าน · ชำระด้วยการโอน + ตรวจสลิป</h1>
+<p class="lead">เว็บแอปสำหรับลูกค้าบนมือถือ (เปิดในแอป LINE ได้) + ระบบหลังบ้านสำหรับร้าน ทำให้ธุรกิจซักอบรีดรับ–ส่งถึงบ้านในไทย</p>
+<div class="meta">
+ <div><b>ธุรกิจ</b>ซักอบรีด รับ–ส่งถึงบ้าน (ไม่เปิดเผยชื่อ)</div>
+ <div><b>สถานะ</b>ขึ้นเซิร์ฟเวอร์จริงแล้ว</div>
+ <div><b>ผู้ใช้</b>ลูกค้าร้าน · แอดมิน · พนักงาน/คนขับ</div>
+ <div><b>ขอบเขต</b>เว็บลูกค้า · หลังบ้าน · API · ฐานข้อมูล</div>
+</div>
+
+<h2 id="video">คลิปการใช้งาน</h2>
+<div class="videos">
+ <figure><video controls preload="metadata" playsinline poster="video/customer-poster.jpg" src="video/customer-order-to-paid.mp4"></video>
+  <figcaption><b>ฝั่งลูกค้า</b> · สั่งซัก → โอน → แนบสลิป → ร้านยืนยัน (1 นาที)</figcaption></figure>
+ <figure><video controls preload="metadata" playsinline poster="video/admin-poster.jpg" src="video/admin-slip-check.mp4"></video>
+  <figcaption><b>หลังบ้าน</b> · ร้านตรวจสลิปเทียบยอดบิลแล้วอนุมัติ (16 วินาที)</figcaption></figure>
+</div>
+
+<div class="cols">
+ <div><h2>โจทย์</h2><ul>
+  <li>ให้ลูกค้าสั่งซักเองได้จากมือถือ ไม่ต้องทักแชตทีละออเดอร์</li>
+  <li>รับเงินด้วยการโอน แต่ร้านต้องตรวจสลิปได้เร็วและไม่พลาดยอด</li>
+  <li>ลูกค้าดูได้ว่าผ้าอยู่ขั้นไหน โดยไม่ต้องโทรถาม</li>
+ </ul></div>
+ <div><h2>สิ่งที่ระบบทำ</h2><ul>
+  <li>เข้าสู่ระบบด้วยเบอร์โทร + OTP หรือบัญชี LINE</li>
+  <li>เลือกบริการ/จำนวนชิ้น คำนวณราคาและยอดขั้นต่ำอัตโนมัติ</li>
+  <li>นัดวัน–ช่วงเวลารับและส่งผ้า</li>
+  <li>ชำระด้วยการโอน → แนบสลิป → แอดมินตรวจยอดเทียบบิลแล้วอนุมัติ (ต่อบริการตรวจสลิปอัตโนมัติ SlipOK ได้)</li>
+  <li>ติดตามสถานะออเดอร์ · แพ็กเกจแบบเหมา · ประวัติการสั่ง</li>
+ </ul></div>
+</div>
+
+<h2>เส้นทางของลูกค้า (มือถือ)</h2>
+<div class="shots">
+ <figure><img loading="lazy" width="780" height="1688" src="img/04-customer-home.png" alt="หน้าหลัก"><figcaption><b>1 หน้าหลัก</b> · กดใช้บริการได้ในปุ่มเดียว</figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/05-customer-choose-items.png" alt="เลือกบริการ"><figcaption><b>2 เลือกบริการ</b> · ซักรีด/ซักพับ ราคารวมขึ้นทันที</figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/06-customer-schedule.png" alt="นัดรับส่ง"><figcaption><b>3 นัดรับ–ส่ง</b> · เลือกวันและช่วงเวลา</figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/07-customer-summary.png" alt="สรุปก่อนยืนยัน"><figcaption><b>4 สรุปก่อนยืนยัน</b></figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/09-customer-pay-review.png" alt="ตรวจยอด"><figcaption><b>5 ตรวจยอด</b> · ขั้นตอนชำระ 4 ขั้นชัดเจน</figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/11-customer-pay-transfer.png" alt="โอนเงิน"><figcaption><b>6 โอนเงิน</b> · แสดงบัญชีร้านและยอดที่ต้องโอน</figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/12-customer-pay-slip.png" alt="แนบสลิป"><figcaption><b>7 แนบสลิป</b></figcaption></figure>
+ <figure><img loading="lazy" width="780" height="1688" src="img/18-customer-paid.png" alt="ร้านยืนยันแล้ว"><figcaption><b>8 ร้านยืนยันแล้ว</b> · ลูกค้าเห็นสถานะทันที</figcaption></figure>
+</div>
+
+<h2>หลังบ้านของร้าน (คอมพิวเตอร์)</h2>
+<figure class="wide"><img loading="lazy" width="2160" height="1350" src="img/15-admin-slip-queue.png" alt="คิวตรวจสลิป"><figcaption><b>คิวตรวจสลิป</b> · รวมสลิปที่รอตรวจไว้ที่เดียว · กดดูสลิปเทียบกับยอดบิลแล้วอนุมัติได้ทันที</figcaption></figure>
+
+<div class="cols">
+ <div><h2>เทคโนโลยี</h2><ul>
+  <li>API: NestJS · Bun · Prisma · PostgreSQL · Redis</li>
+  <li>หน้าเว็บ: Nuxt (Vue) — เว็บลูกค้า · หลังบ้าน · หน้าติดตามงาน</li>
+  <li>LINE Login · LIFF (เปิดในแอป LINE) · SMS OTP</li>
+  <li>ตรวจสลิป: แอดมินยืนยัน + SlipOK (เลือกเปิดได้)</li>
+ </ul></div>
+ <div><h2>วิธีทำงาน</h2><ul>
+  <li>มีระบบทดสอบอัตโนมัติ และทดสอบบนเบราว์เซอร์จริงก่อนขึ้นระบบจริง</li>
+  <li>แยกฐานข้อมูลทดสอบออกจากของจริง — ไม่ทดลองกับข้อมูลลูกค้า</li>
+  <li>เรื่องเงินและสิทธิ์ ตรวจซ้ำก่อนปล่อยทุกครั้ง</li>
+ </ul></div>
+</div>
+
+<div class="note">ภาพและคลิปทั้งหมดถ่ายจากระบบสาธิตที่ใช้ข้อมูลสมมติ (ชื่อร้าน เบอร์ บัญชี และสลิปเป็นตัวอย่าง) เพื่อไม่เปิดเผยข้อมูลลูกค้าจริง · <b>ขอดูระบบทำงานสดได้</b></div>
+<p class="contact">ติดต่อ: <a href="https://line.me/R/ti/p/@113uvhyt">LINE @113uvhyt</a> · <a href="portfolio.pdf">ดาวน์โหลด PDF</a></p>
+</main>
+</body>
+</html>
